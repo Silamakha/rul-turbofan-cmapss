@@ -1,4 +1,4 @@
-"""Semaine 1 : chargement et premier contrôle du jeu NASA C-MAPSS.
+"""Chargement et premier contrôle du jeu NASA C-MAPSS.
 
 Lancement depuis n'importe où (CMD Windows) :
     .venv\\Scripts\\activate
