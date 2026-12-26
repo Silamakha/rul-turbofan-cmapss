@@ -78,7 +78,7 @@ src/         scripts Python
 
 L'exploration (détails dans [`docs/exploration.md`](docs/exploration.md)) montre que dix capteurs portent un signal net de dégradation, qu'ils forment deux blocs fortement corrélés (un facteur de dégradation dominant probable) et que la dérive devient visible environ 100 à 150 cycles avant la panne.
 
-![Capteurs en fonction de la RUL](docs/figures/capteurs_vs_rul_FD001.png)
+![Capteurs en fonction de la RUL](docs/results/figures/capteurs_vs_rul_FD001.png)
 
 ## Référence
 
