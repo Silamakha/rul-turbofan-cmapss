@@ -62,6 +62,7 @@ Trois groupes se distinguent nettement :
 
 La monotonie est faible pour tous les capteurs (0,1 à 0,2) car le bruit crée de nombreux petits retours en arrière même après lissage. Elle sert donc de garde-fou et non de critère principal.
 
+*Test de robustesse (à compléter) : avec une fenêtre de lissage de 30 cycles, le classement est [stable / modifié : préciser] et la monotonie passe de [...] à [...].*
 
 ## 6. Observations sur les courbes
 
@@ -79,7 +80,17 @@ La monotonie est faible pour tous les capteurs (0,1 à 0,2) car le bruit crée d
 
 Les capteurs forment **deux blocs** très corrélés entre eux et opposés l'un à l'autre : un bloc qui augmente (s2, s3, s4, s8, s11, s13, s15, s17) et un bloc qui diminue (s7, s12, s20, s21). Les capteurs s9 et s14 sont très proches l'un de l'autre.
 
-**Hypothèse** : un seul facteur de dégradation dominant explique l'essentiel de la variation. À tester dans la suite avec une ACP (part de variance de la première composante).
+**Hypothèse testée en semaine 3** : un seul facteur de dégradation dominant explique l'essentiel de la variation. Test par ACP sur les capteurs normalisés (normalisation globale) et lissés (30 cycles), apprentissage uniquement :
+
+| Jeu de capteurs | Variance expliquée par la 1re composante |
+|---|---|
+| Jeu A (10 capteurs) | **97,2 %** |
+| Jeu B (14 capteurs) | **81,4 %** (une 2e composante d'environ 17 % apparaît) |
+
+- Pour le **jeu A**, l'hypothèse est **confirmée** : un seul facteur de dégradation résume presque toute l'information.
+- Pour le **jeu B**, les capteurs ajoutés (s8, s9, s13, s14) introduisent une variation qui n'est pas portée par le facteur dominant. Hypothèse à vérifier (coefficients de la 2e composante) : elle vient surtout de s9 et s14, dont la dispersion entre moteurs augmente fortement en fin de vie.
+
+Le détail de la construction de l'indice de santé est dans [`indice_sante.md`](indice_sante.md).
 
 ## 8. Capteurs retenus
 
@@ -89,7 +100,7 @@ Les capteurs forment **deux blocs** très corrélés entre eux et opposés l'un 
 | **B** (14 capteurs) | jeu A + s8, s9, s13, s14 | Teste si les capteurs à signal plus faible apportent de l'information |
 | Écartés | s1, s5, s10, s16, s18, s19 (constants), s6 (quasi constant) | Aucune information utile |
 
-Les deux jeux seront comparés dans la suite sur l'ensemble de validation.
+Les deux jeux seront comparés aux semaines 4 et 5 sur l'ensemble de validation.
 
 ## 9. Limites
 
@@ -98,6 +109,6 @@ Les deux jeux seront comparés dans la suite sur l'ensemble de validation.
 - Données simulées : pas de bruit de maintenance ni de conditions réelles de vol.
 - FD001 n'a qu'un seul régime de vol : les conclusions ne se transfèrent pas telles quelles à FD002 et FD004.
 
-## 10. Suite 
+## 10. Suite (semaine 3)
 
 Normalisation (calculée sur l'apprentissage uniquement), lissage, fenêtres glissantes, ACP et construction d'un indice de santé à partir des jeux A et B.
