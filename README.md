@@ -2,7 +2,7 @@
 
 Projet personnel de maintenance prédictive appliquée à l'aéronautique : prédire la durée de vie restante de moteurs d'avion à partir de leurs capteurs, quantifier l'incertitude, puis en déduire une règle de décision de maintenance optimisée selon un critère de coût.
 
-**Statut : en cours** 
+**Statut : en cours** (semaines 1 à 3 sur 8 terminées).
 
 ## Objectifs
 
@@ -45,12 +45,14 @@ Depuis la racine du projet, avec l'environnement virtuel activé :
 ```
 python src\chargement_cmapss.py
 python src\exploration_cmapss.py
+python src\pretraitement_cmapss.py
 ```
 
 | Script | Rôle |
 |---|---|
 | `src\chargement_cmapss.py` | Charge FD001, calcule la RUL, repère les capteurs constants, découpe apprentissage et validation par moteur |
 | `src\exploration_cmapss.py` | Statistiques de durées de vie, capteurs en fonction de la RUL, classement des capteurs |
+| `src\pretraitement_cmapss.py` | Normalisation, lissage causal, indice de santé par ACP, comparaison de configurations, fenêtres glissantes |
 
 ## Structure du dépôt
 
@@ -67,7 +69,7 @@ src/         scripts Python
 |---|---|---|
 | 1 | Cadrage et données | Terminée |
 | 2 | Exploration et choix des capteurs | Terminée |
-| 3 | Indicateurs de santé | À venir |
+| 3 | Indicateurs de santé | Terminée |
 | 4 | Modèle de référence | À venir |
 | 5 | Modèle avancé (LSTM ou CNN 1D) | À venir |
 | 6 | Incertitude et analyse d'erreurs | À venir |
@@ -79,6 +81,10 @@ src/         scripts Python
 L'exploration (détails dans [`docs/exploration.md`](docs/exploration.md)) montre que dix capteurs portent un signal net de dégradation, qu'ils forment deux blocs fortement corrélés (un facteur de dégradation dominant probable) et que la dérive devient visible environ 100 à 150 cycles avant la panne.
 
 ![Capteurs en fonction de la RUL](docs/figures/capteurs_vs_rul_FD001.png)
+
+Un **indice de santé** construit par ACP sur les dix capteurs retenus (détails dans [`docs/indice_sante.md`](docs/indice_sante.md)) résume la dégradation : sa première composante explique 97 % de la variance. L'indice reste presque plat pendant la majeure partie de la vie du moteur, puis augmente rapidement sur les 50 à 100 derniers cycles.
+
+![Indice de santé](docs/figures/indice_sante_FD001.png)
 
 ## Référence
 
