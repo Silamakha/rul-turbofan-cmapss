@@ -26,19 +26,19 @@ Les sous-jeux FD002 à FD004 (plusieurs régimes de vol et modes de défaillance
 
 - RUL d'un moteur d'apprentissage au cycle *t* : cycle de panne moins *t*.
 - **Plafonnement à 125 cycles** pour l'apprentissage : en début de vie, la dégradation n'est pas détectable, et prédire une RUL très élevée n'a pas de sens.
-- Pour le test, la RUL réelle fournie est utilisée telle quelle. Le choix de comparer à la RUL plafonnée ou non sera fixé avant de lancer l'évaluation et indiqué dans le rapport.
+- **Décision d'évaluation (prise en semaine 4, avant toute évaluation sur le test)** : les modèles sont évalués sur la **RUL plafonnée à 125 cycles**. Les prédictions sont bornées entre 0 et 125, et la RUL réelle fournie pour le test sera plafonnée de la même façon. Raison : cohérence avec la cible d'entraînement, un modèle entraîné sur une cible plafonnée ne pouvant pas prédire au-delà.
 
 ## 5. Métriques d'évaluation
 
 - **RMSE** sur la RUL (en cycles).
-- **Score asymétrique de la NASA** : avec d = RUL prédite - RUL réelle, chaque moteur contribue par exp(-d/13) - 1 si d < 0 (prédiction trop prudente), et par exp(d/10) - 1 si d >= 0 (prédiction trop optimiste). Une prédiction optimiste est plus pénalisée, car une panne imprévue coûte plus cher qu'une maintenance précoce.
+- **Score asymétrique de la NASA** : avec d = RUL prédite - RUL réelle, chaque moteur contribue par exp(-d/13) - 1 si d < 0 (prédiction trop prudente), et par exp(d/10) - 1 si d >= 0 (prédiction trop optimiste). Une prédiction optimiste est plus pénalisée, car une panne imprévue coûte plus cher qu'une maintenance précoce. Sur la validation, le score est moyenné sur toutes les prédictions (tous les cycles) ; sur le test, il sera calculé sur le dernier cycle observé de chaque moteur, comme dans la littérature. Les deux valeurs ne sont pas comparables.
 - **Critère de décision** (semaine 7) : coût total de maintenance selon le seuil de RUL prédite déclenchant l'intervention.
 
 ## 6. Protocole de validation
 
 1. **Découpage par moteur** (jamais par ligne, pour éviter la fuite d'information) : 80 moteurs d'apprentissage, 20 de validation, graine 42.
 2. **Normalisation** calculée sur l'apprentissage uniquement, puis appliquée à la validation et au test.
-3. **Références à battre** : RUL médiane constante, puis un modèle de dégradation simple.
+3. **Références à battre** : RUL médiane constante, médiane par cycle (âge du moteur seul, sans capteur), puis des modèles simples fondés sur l'indice de santé (régression isotonique, similarité de trajectoires).
 4. **Comparaison de modèles** sur les mêmes données et les mêmes métriques : modèle de référence, puis modèle avancé (LSTM ou CNN 1D sur fenêtres glissantes).
 5. **Test officiel** (`test_FD001` et `RUL_FD001`) utilisé **une seule fois**, à la fin, avec le modèle retenu sur la validation.
 6. Choix des capteurs fait sur l'apprentissage uniquement (voir `exploration.md`).
@@ -67,6 +67,7 @@ Les sous-jeux FD002 à FD004 (plusieurs régimes de vol et modes de défaillance
 
 ## 9. Planning
 
+8 semaines à 4 h par semaine, plus une semaine tampon :
 
 | Semaine | Thème |
 |---|---|
