@@ -2,7 +2,7 @@
 
 Projet personnel de maintenance prédictive appliquée à l'aéronautique : prédire la durée de vie restante de moteurs d'avion à partir de leurs capteurs, quantifier l'incertitude, puis en déduire une règle de décision de maintenance optimisée selon un critère de coût.
 
-**Statut : en cours** (semaines 1 à 3 sur 8 terminées).
+**Statut : en cours** (semaines 1 à 4 sur 8 terminées).
 
 ## Objectifs
 
@@ -46,6 +46,7 @@ Depuis la racine du projet, avec l'environnement virtuel activé :
 python src\chargement_cmapss.py
 python src\exploration_cmapss.py
 python src\pretraitement_cmapss.py
+python src\modeles_reference.py
 ```
 
 | Script | Rôle |
@@ -53,6 +54,7 @@ python src\pretraitement_cmapss.py
 | `src\chargement_cmapss.py` | Charge FD001, calcule la RUL, repère les capteurs constants, découpe apprentissage et validation par moteur |
 | `src\exploration_cmapss.py` | Statistiques de durées de vie, capteurs en fonction de la RUL, classement des capteurs |
 | `src\pretraitement_cmapss.py` | Normalisation, lissage causal, indice de santé par ACP, comparaison de configurations, fenêtres glissantes |
+| `src\modeles_reference.py` | Cinq modèles de référence pour la RUL, métriques, intervalles de confiance par bootstrap, erreur par phase de vie |
 
 ## Structure du dépôt
 
@@ -70,7 +72,7 @@ src/         scripts Python
 | 1 | Cadrage et données | Terminée |
 | 2 | Exploration et choix des capteurs | Terminée |
 | 3 | Indicateurs de santé | Terminée |
-| 4 | Modèle de référence | À venir |
+| 4 | Modèle de référence | Terminée |
 | 5 | Modèle avancé (LSTM ou CNN 1D) | À venir |
 | 6 | Incertitude et analyse d'erreurs | À venir |
 | 7 | Décision de maintenance | À venir |
@@ -86,10 +88,14 @@ Un **indice de santé** construit par ACP sur les dix capteurs retenus (détails
 
 ![Indice de santé](docs/figures/indice_sante_FD001.png)
 
+Cinq modèles de référence sont comparés sur 20 moteurs de validation (détails dans [`docs/modeles_reference.md`](docs/modeles_reference.md)). Un gradient boosting atteint une erreur quadratique moyenne (RMSE) de 11,5 cycles (intervalle de confiance à 95 % : 9,9 à 13,0), contre 27,9 cycles pour une référence qui n'utilise que l'âge du moteur : les capteurs apportent un signal de dégradation net. La similarité de trajectoires donne un résultat équivalent (12,2 cycles). En fin de vie (RUL de 0 à 30 cycles), l'erreur est d'environ 5 cycles.
+
+![Prédictions de RUL sur des moteurs de validation](docs/figures/predictions_vs_rul_FD001.png)
+
 ## Référence
 
 A. Saxena, K. Goebel, D. Simon, N. Eklund, "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation", International Conference on Prognostics and Health Management (PHM), 2008.
 
 ## Auteur
 
-Silamakha DRAME, étudiant en formation Signaux, données et décisions pour la smart industrie, Télécom Saint-Étienne.
+Silamakha Drame, étudiant en formation Signaux, données et décisions pour la smart industrie, Télécom Saint-Étienne.
